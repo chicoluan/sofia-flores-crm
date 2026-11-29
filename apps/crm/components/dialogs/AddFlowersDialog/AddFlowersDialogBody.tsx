@@ -33,7 +33,7 @@ import { useFormContext } from 'react-hook-form'
 export default function AddFlowersDialogBody(): JSX.Element {
   const { control } = useFormContext<FlowersForm>()
   return (
-    <div className='flex flex-col gap-4'>
+    <div className='-mx-4 no-scrollbar max-h-[50vh] overflow-y-auto px-4'>
       {/* Product information */}
       <section className='flex flex-col gap-2'>
         <h3 className='font-medium text-sm'>Informações do produto</h3>
