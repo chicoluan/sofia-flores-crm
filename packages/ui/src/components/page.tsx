@@ -20,7 +20,7 @@ const PageHeader = ({ className, ...props }: PageHeaderProps): JSX.Element => {
   return (
     <header
       className={cn(
-        'sticky top-0 z-10 mx-4 flex min-h-16 shrink-0 items-center justify-between rounded-xl border border-sidebar-border bg-zinc-50 px-6 shadow-md dark:bg-card',
+        'sticky top-0 z-10 flex min-h-16 shrink-0 items-center justify-between px-6',
         className,
       )}
       {...props}
