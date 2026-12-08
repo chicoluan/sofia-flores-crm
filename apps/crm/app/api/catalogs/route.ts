@@ -1,5 +1,5 @@
 import { auth } from '@sofiaflores/better-auth/auth'
-import { addCatalog } from '@sofiaflores/db/queries/catalog/addCatalog'
+import { addCatalog } from '@sofiaflores/db/queries/catalogs/addCatalog'
 import { CatalogSchema } from '@sofiaflores/db/schemas/catalog/CatalogSchema'
 import { headers } from 'next/headers'
 import { NextResponse, type NextRequest } from 'next/server'
