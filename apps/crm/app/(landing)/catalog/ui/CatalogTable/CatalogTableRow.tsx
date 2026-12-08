@@ -20,7 +20,7 @@ export default function CatalogTableRow({
         rows.map((row) => (
           <TableRow
             className='cursor-pointer'
-            onClick={() => router.push(`catalog/${row.original.id}`)}
+            onClick={() => router.push(`catalog/${row.original.slug}`)}
             data-state={row.getIsSelected() && 'selected'}
             key={row.id}
           >

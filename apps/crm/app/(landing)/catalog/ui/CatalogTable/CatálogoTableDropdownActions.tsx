@@ -42,21 +42,31 @@ export default function CatalogTableDropdownActions({
     <>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button variant='ghost' className='h-8 w-8 p-0'>
+          <Button
+            variant='ghost'
+            className='h-8 w-8 p-0'
+            onClick={(event) => event.stopPropagation()}
+          >
             <MoreHorizontal className='h-4 w-4' />
           </Button>
         </DropdownMenuTrigger>
 
         <DropdownMenuContent align='end'>
           <DropdownMenuItem
-            onClick={() => onOpen('editCatalog', { catalogId })}
+            onClick={(event) => {
+              event.stopPropagation()
+              onOpen('editCatalog', { catalogId })
+            }}
             className='flex cursor-pointer items-center justify-between'
           >
             Editar <Pencil className='h-4 w-4' />
           </DropdownMenuItem>
 
           <DropdownMenuItem
-            onClick={handleActiveCatalog}
+            onClick={(event) => {
+              event.stopPropagation()
+              handleActiveCatalog()
+            }}
             className='flex cursor-pointer items-center justify-between'
           >
             {isActive ? 'Desativar' : 'Ativar'}

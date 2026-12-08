@@ -5,7 +5,7 @@ import { ReactTable } from '@sofiaflores/ui'
 import { Table } from '@sofiaflores/ui/components/table'
 import { useState, type JSX } from 'react'
 import CatalogoTableHeader from './CatalogoTableHeader'
-import CatalogTableBody from './ CatalogoTableBody'
+import CatalogTableBody from './CatalogoTableBody'
 
 type CatalogTableProps = {
   columns: ReactTable.ColumnDef<Catalog>[]
