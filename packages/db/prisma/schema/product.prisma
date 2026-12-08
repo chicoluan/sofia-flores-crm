@@ -1,0 +1,66 @@
+model Product {
+    id        String  @id @default(cuid())
+    catalogId String
+    catalog   Catalog @relation(fields: [catalogId], references: [id], onDelete: Cascade)
+
+    name        String
+    slug        String
+    description String? @db.Text
+    category    String?
+    sku         String?
+    isActive    Boolean @default(true)
+    sortOrder   Int     @default(0)
+
+    images   ProductImage[]
+    variants ProductVariant[]
+
+    createdAt DateTime  @default(now())
+    updatedAt DateTime  @updatedAt
+    deletedAt DateTime?
+
+    @@unique([catalogId, slug])
+    @@index([catalogId, isActive])
+    @@index([catalogId, sortOrder])
+    @@map("products")
+}
+
+model ProductImage {
+    id        String  @id @default(cuid())
+    productId String
+    product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+    storageKey String
+    provider   String
+    fileName   String
+    mimeType   String
+    size       Int
+    altText    String?
+    isPrimary  Boolean @default(false)
+    sortOrder  Int     @default(0)
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    @@index([productId])
+    @@map("product_images")
+}
+
+model ProductVariant {
+    id        String  @id @default(cuid())
+    productId String
+    product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+    name      String
+    quantity  Int
+    unit      String  @default("unidade")
+    price     Decimal @db.Decimal(10, 2)
+    sku       String? @unique
+    isActive  Boolean @default(true)
+    sortOrder Int     @default(0)
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    @@index([productId])
+    @@map("product_variants")
+}

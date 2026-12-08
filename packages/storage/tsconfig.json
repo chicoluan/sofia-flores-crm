@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft-04/schema#",
+  "extends": "@sofiaflores/tsconfig/base.json",
+  "compileOptions": {
+    "outDir": "dist",
+    "module": "ESNext",
+    "moduleResolution": "Bundler"
+  },
+  "include": ["src/**/*.ts"],
+  "exclude": ["node_modules"]
+}
