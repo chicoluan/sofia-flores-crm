@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 
 export const rootMetadata: Metadata = {
-  metadataBase: new URL('https://sofialorescariri.com'),
+  metadataBase: new URL('https://sofiaflorescariri.com'),
 
   applicationName: 'Sofia Flores',
 
@@ -40,11 +40,13 @@ export const rootMetadata: Metadata = {
   icons: {
     icon: [
       {
-        url: '/favicon.svg',
+        url: '/favicon.ico',
+        sizes: 'any',
       },
       {
-        url: '/favicon.svg',
-        type: 'image/svg+xml',
+        url: '/favicon.png',
+        type: 'image/png',
+        sizes: '96x96',
       },
     ],
     apple: '/apple-touch-icon.png',

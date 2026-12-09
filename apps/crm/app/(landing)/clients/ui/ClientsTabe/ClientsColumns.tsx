@@ -22,6 +22,7 @@ export const ClientColumns: ReactTable.ColumnDef<Client>[] = [
     cell: ({ row }) => (
       <Checkbox
         checked={row.getIsSelected()}
+        onClick={(event) => event.stopPropagation()}
         onCheckedChange={(value) => row.toggleSelected(!!value)}
         aria-label='Selecionar item'
       />

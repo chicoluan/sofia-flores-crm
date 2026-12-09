@@ -1,6 +1,6 @@
 'use client'
 
-import { Edit, MoreHorizontal } from '@sofiaflores/ui'
+import { Edit, MoreHorizontal, Trash } from '@sofiaflores/ui'
 import { Button } from '@sofiaflores/ui/components/button'
 import {
   DropdownMenu,
@@ -9,7 +9,7 @@ import {
   DropdownMenuTrigger,
 } from '@sofiaflores/ui/components/dropdown-menu'
 import { useRouter } from 'next/navigation'
-import type { JSX } from 'react'
+import { useState, type JSX } from 'react'
 
 type ClientsTableDropdownActionsProps = {
   clientId: string
@@ -19,9 +19,14 @@ export default function ClientsTableDropdownActions({
   clientId,
 }: ClientsTableDropdownActionsProps): JSX.Element {
   const router = useRouter()
+  const [isDeleting, setIsDeleting] = useState(false)
 
   const handleEditClient = () => {
     router.push(`clients/${clientId}`)
+  }
+
+  const handleDeleteClient = async () => {
+    // const deletedClient = await
   }
   return (
     <DropdownMenu>
@@ -37,6 +42,13 @@ export default function ClientsTableDropdownActions({
           className='flex cursor-pointer items-center justify-between'
         >
           Editar <Edit />
+        </DropdownMenuItem>
+
+        <DropdownMenuItem
+          onClick={handleDeleteClient}
+          className='flex cursor-pointer items-center justify-between text-destructive'
+        >
+          Excluir <Trash />
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

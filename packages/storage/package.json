@@ -1,0 +1,15 @@
+{
+    "name": "@sofiaflores/storage",
+    "version": "0.0.0",
+    "private": true,
+    "type": "module",
+    "main": "./src/index.ts",
+    "devDependencies": {
+        "@sofiaflores/tsconfig": "workspace:*"
+    },
+    "dependencies": {
+        "@aws-sdk/client-s3": "^3.1185.0",
+        "@aws-sdk/s3-request-presigner": "^3.1185.0",
+        "server-only": "^0.0.1"
+    }
+}
