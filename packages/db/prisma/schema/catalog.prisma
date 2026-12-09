@@ -5,11 +5,13 @@ model Catalog {
     description String? @db.Text
     isActive    Boolean @default(true)
 
-    products Product[]
+    products CatalogProduct[]
 
     createdAt DateTime  @default(now())
     updatedAt DateTime  @updatedAt
     deletedAt DateTime?
+    product   Product?  @relation(fields: [productId], references: [id])
+    productId String?
 
     @@index([isActive])
     @@index([deletedAt])

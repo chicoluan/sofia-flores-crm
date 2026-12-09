@@ -4,6 +4,7 @@ import {
   LayoutDashboard,
   Package,
   Settings2,
+  ShoppingBag,
   ShoppingCartPlus,
   Tag,
   Users,
@@ -24,6 +25,11 @@ const items: MainSidebarMenuItem[] = [
     title: 'Catálogo',
     url: '/catalog',
     icon: Tag,
+  },
+  {
+    title: 'Produtos',
+    url: '/products',
+    icon: ShoppingBag,
   },
   {
     title: 'Pedidos',

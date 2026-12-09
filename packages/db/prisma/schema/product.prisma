@@ -1,7 +1,5 @@
 model Product {
-    id        String  @id @default(cuid())
-    catalogId String
-    catalog   Catalog @relation(fields: [catalogId], references: [id], onDelete: Cascade)
+    id String @id @default(cuid())
 
     name        String
     slug        String
@@ -9,19 +7,37 @@ model Product {
     category    String?
     sku         String?
     isActive    Boolean @default(true)
-    sortOrder   Int     @default(0)
 
     images   ProductImage[]
     variants ProductVariant[]
+    catalogs Catalog[]
 
-    createdAt DateTime  @default(now())
-    updatedAt DateTime  @updatedAt
-    deletedAt DateTime?
+    createdAt       DateTime         @default(now())
+    updatedAt       DateTime         @updatedAt
+    deletedAt       DateTime?
+    catalogProducts CatalogProduct[]
 
-    @@unique([catalogId, slug])
-    @@index([catalogId, isActive])
-    @@index([catalogId, sortOrder])
+    @@unique([slug])
+    @@index([isActive])
     @@map("products")
+}
+
+model CatalogProduct {
+    id        String @id @default(cuid())
+    catalogId String
+    productId String
+
+    catalog Catalog @relation(fields: [catalogId], references: [id], onDelete: Cascade)
+    product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+    sortOrder Int @default(0)
+
+    createdAt DateTime @default(now())
+
+    @@unique([catalogId, productId])
+    @@index([catalogId, sortOrder])
+    @@index([productId])
+    @@map("catalog_products")
 }
 
 model ProductImage {
