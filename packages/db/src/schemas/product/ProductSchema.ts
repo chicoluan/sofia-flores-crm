@@ -1,15 +1,13 @@
 import z from 'zod'
 
 export const ProductSchema = z.object({
-  catalogId: z.string().min(1),
-  name: z.string().min(1, 'Product name is required'),
-  slug: z.string().min(1, 'Slug is required'),
+  name: z.string().min(1, 'Nome do produto é obrigatório.'),
   description: z.string().optional(),
   category: z.string().optional(),
   sku: z.string().optional(),
   isActive: z.boolean().default(true),
-  sortOrder: z.number().int().default(0),
 })
 
 // TYPES
-export type Product = z.infer<typeof ProductSchema>
+export type ProductFormInput = z.input<typeof ProductSchema>
+export type ProductForm = z.output<typeof ProductSchema>

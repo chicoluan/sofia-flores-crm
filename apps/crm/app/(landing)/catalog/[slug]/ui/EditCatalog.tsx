@@ -1,3 +1,5 @@
+'use client'
+
 import AddCatalogDialogBody from '@/components/dialogs/AddCatalogDialog/AddCatalogDialogBody'
 import api from '@/lib/axios'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -71,15 +73,6 @@ export default function EditCatalog({
       </Page.Header>
 
       <Page.Content className='px-6 pb-10 lg:px-8'>
-        <div className='mx-auto w-full max-w-3xl rounded-xl border bg-card p-5 shadow-sm sm:p-8'>
-          <div className='mb-6'>
-            <h2 className='font-semibold text-lg'>Informações do catálogo</h2>
-            <p className='mt-1 text-muted-foreground text-sm'>
-              Atualize o nome, a descrição e o status do catálogo.
-            </p>
-          </div>
-        </div>
-
         <Form {...methods}>
           <form
             id='edit-catalog-form'

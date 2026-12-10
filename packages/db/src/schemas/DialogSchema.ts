@@ -5,6 +5,7 @@ export const DialogSchema = z.enum([
   'addClient',
   'addFlower',
   'addCatalog',
+  'addProduct',
   'editCatalog',
   'editClient',
 ])
