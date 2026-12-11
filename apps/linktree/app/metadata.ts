@@ -63,7 +63,7 @@ export const rootMetadata: Metadata = {
   },
 
   alternates: {
-    canonical: '/',
+    canonical: 'https://sofiaflorescariri.com/',
   },
 
   openGraph: {

@@ -99,6 +99,9 @@ importers:
       '@sofiaflores/db':
         specifier: workspace:*
         version: link:../../packages/db
+      '@sofiaflores/storage':
+        specifier: workspace:*
+        version: link:../../packages/storage
       '@sofiaflores/tsconfig':
         specifier: workspace:*
         version: link:../../tools/tsconfig

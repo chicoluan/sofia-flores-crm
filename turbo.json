@@ -27,7 +27,12 @@
 				"BETTER_AUTH_SECRET",
 				"BETTER_AUTH_URL",
 				"GOOGLE_CLIENT_ID",
-				"GOOGLE_CLIENT_SECRET"
+				"GOOGLE_CLIENT_SECRET",
+				"GOOGLE_DRIVE_CLIENT_ID",
+				"GOOGLE_DRIVE_CLIENT_SECRET",
+				"GOOGLE_DRIVE_REDIRECT_URI",
+				"GOOGLE_DRIVE_REFRESH_TOKEN",
+				"GOOGLE_DRIVE_FOLDER_ID"
 			]
 		},
 		"lint": {
@@ -38,6 +43,7 @@
 		},
 		"dev": {
 			"cache": false,
+			"env": ["GOOGLE_DRIVE_*"],
 			"persistent": true
 		}
 	}

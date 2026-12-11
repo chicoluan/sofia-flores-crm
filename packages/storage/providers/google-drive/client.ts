@@ -1,4 +1,18 @@
+import { existsSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { google } from 'googleapis'
+
+const storageEnvCandidates = [
+  resolve(process.cwd(), 'packages/storage/.env'),
+  resolve(process.cwd(), '../../packages/storage/.env'),
+]
+
+for (const envPath of storageEnvCandidates) {
+  if (existsSync(envPath)) {
+    process.loadEnvFile(envPath)
+    break
+  }
+}
 
 const {
   GOOGLE_DRIVE_CLIENT_ID,

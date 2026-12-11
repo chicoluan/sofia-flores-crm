@@ -19,13 +19,14 @@ import {
 import { Form } from '@sofiaflores/ui/components/form'
 import type { JSX } from 'react'
 import { useForm } from 'react-hook-form'
+import { useState } from 'react'
 import AddProductDialogBody from './AddProductDialogBody'
 
 export default function AddProductDialog(): JSX.Element {
-  const { data, type, isOpen, onClose } = useDialog()
+  const { type, isOpen, onClose } = useDialog()
 
   const isDialogOpen = isOpen && type === 'addProduct'
-  console.log(data)
+  const [isUploading, setIsUploading] = useState(false)
   const methods = useForm<ProductFormInput, unknown, ProductForm>({
     resolver: zodResolver(ProductSchema),
     defaultValues: {
@@ -39,12 +40,11 @@ export default function AddProductDialog(): JSX.Element {
 
   const onSubmit = async (values: ProductForm) => {
     try {
-      const { data } = await api.post('/products', values)
-      console.log(data)
+      await api.post('/products', values)
       onClose()
       methods.reset()
     } catch (error) {
-      console.error(error)
+      console.error('Não foi possível adicionar o produto.', error)
     }
   }
   return (
@@ -59,17 +59,25 @@ export default function AddProductDialog(): JSX.Element {
 
         <Form {...methods}>
           <form onSubmit={methods.handleSubmit(onSubmit)}>
-            <AddProductDialogBody />
+            <AddProductDialogBody
+              isUploading={isUploading}
+              onUploadingChange={setIsUploading}
+            />
 
             <DialogFooter className='pt-4'>
               <DialogClose asChild>
                 <Button variant='outline'>Cancelar</Button>
               </DialogClose>
 
-              <Button type='submit' disabled={methods.formState.isSubmitting}>
-                {methods.formState.isSubmitting
-                  ? 'Salvando...'
-                  : 'Adicionar ao Estoque'}
+              <Button
+                type='submit'
+                disabled={methods.formState.isSubmitting || isUploading}
+              >
+                {isUploading
+                  ? 'Enviando imagens...'
+                  : methods.formState.isSubmitting
+                    ? 'Salvando...'
+                    : 'Adicionar ao Estoque'}
               </Button>
             </DialogFooter>
           </form>
