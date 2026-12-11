@@ -36,7 +36,7 @@ export default function AddFlowersDialogBody(): JSX.Element {
     <div className='-mx-4 no-scrollbar max-h-[50vh] overflow-y-auto px-4'>
       {/* Product information */}
       <section className='flex flex-col gap-2'>
-        <h3 className='font-medium text-sm'>Informações do produto</h3>
+        <h3 className='font-medium text-sm'>Informações do Item</h3>
 
         <div className='grid grid-cols-3 gap-3'>
           {/* Name */}

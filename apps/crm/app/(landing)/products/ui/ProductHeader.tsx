@@ -1,3 +1,5 @@
+'use client'
+
 import { useDialog } from '@/hooks/store/use-dialog-store'
 import { Plus } from '@sofiaflores/ui'
 import { Button } from '@sofiaflores/ui/components/button'
@@ -9,7 +11,7 @@ export default function ProductHeader(): JSX.Element {
     <div className='flex items-center justify-between'>
       <Button
         className='hover:cursor-pointer'
-        onClick={() => onOpen('addCatalog', {})}
+        onClick={() => onOpen('addProduct', {})}
       >
         <Plus />
         Adicionar Produto
