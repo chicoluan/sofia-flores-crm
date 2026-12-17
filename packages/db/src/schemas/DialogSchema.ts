@@ -8,6 +8,7 @@ export const DialogSchema = z.enum([
   'addProduct',
   'editCatalog',
   'editClient',
+  'editProduct',
 ])
 
 // TYPE

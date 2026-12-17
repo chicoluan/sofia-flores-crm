@@ -62,7 +62,8 @@ export default function DeleteAlertDialog({
           <AlertDialogAction
             onClick={(event) => {
               event.preventDefault()
-              void handleDelete()
+              event.stopPropagation()
+              return handleDelete()
             }}
             disabled={isDeleting}
             className='bg-destructive text-white hover:bg-destructive/90'

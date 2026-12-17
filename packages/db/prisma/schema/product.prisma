@@ -47,12 +47,14 @@ model ProductImage {
 
     storageKey String
     provider   String
-    fileName   String
-    mimeType   String
-    size       Int
-    altText    String?
-    isPrimary  Boolean @default(false)
-    sortOrder  Int     @default(0)
+    url        String? @db.Text
+
+    fileName  String
+    mimeType  String
+    size      Int
+    altText   String?
+    isPrimary Boolean @default(false)
+    sortOrder Int     @default(0)
 
     createdAt DateTime @default(now())
     updatedAt DateTime @updatedAt
