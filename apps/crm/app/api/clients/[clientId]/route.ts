@@ -4,16 +4,15 @@ import { updateClient } from '@sofiaflores/db/queries/clients/updateClient'
 import { headers } from 'next/headers'
 import { type NextRequest, NextResponse } from 'next/server'
 
-type ClientRouteContext = {
+type ClientRouteParams = {
   params: Promise<{ clientId: string }>
 }
 
-export async function PUT(
-  request: NextRequest,
-  { params }: ClientRouteContext,
-) {
+export async function PUT(request: NextRequest, { params }: ClientRouteParams) {
   try {
-    const session = await auth.api.getSession({ headers: await headers() })
+    const session = await auth.api.getSession({
+      headers: await headers(),
+    })
     if (!session) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
@@ -28,6 +27,7 @@ export async function PUT(
     }
 
     const result = await updateClient(clientId, validation.data)
+
     if (result.count === 0) {
       return NextResponse.json({ error: 'Client not found' }, { status: 404 })
     }

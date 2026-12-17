@@ -1,7 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft-04/schema#",
   "extends": "@sofiaflores/tsconfig/base.json",
-  "compileOptions": {
+  "compilerOptions": {
+    "rootDir": "./src",
     "outDir": "dist",
     "module": "ESNext",
     "moduleResolution": "Bundler"
